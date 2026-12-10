@@ -1,0 +1,744 @@
+<!doctype html>
+<html lang="pt-BR" data-theme="light">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="light dark" />
+    <meta name="description" content="Barbearia RA em Recife, PE. Corte, barba, terapia capilar, corte kids e consultoria de imagem. Agende pelo WhatsApp." />
+    <link rel="icon" href="data:," />
+    <title>Barbearia RA · Vitrine demonstrativa</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;600;700&family=Barlow:wght@400;500;600;700&display=swap" rel="stylesheet" />
+    <style>
+      :root, :root[data-theme="light"] {
+        color-scheme: light;
+        --bg: #f3f8fc;
+        --surface: #ffffff;
+        --surface-2: #e0ecf5;
+        --ink: #152636;
+        --ink-soft: #50657a;
+        --gold: #a97e12;
+        --gold-bright: #c9a227;
+        --gold-ink: #7c5d0a;
+        --line: #cbdeee;
+        --wa: #1faa55;
+        --wa-ink: #ffffff;
+        --demo-bg: #d5e7f4;
+        --demo-ink: #152636;
+        --switch-bg: rgba(255,255,255,0.65);
+        --switch-border: #9db8cc;
+        --switch-active-bg: #152636;
+        --switch-active-ink: #ffffff;
+        --radius: 10px;
+      }
+      :root[data-theme="dark"] {
+        color-scheme: dark;
+        --bg: #0a0e13;
+        --surface: #131a21;
+        --surface-2: #1d2630;
+        --ink: #e9eef3;
+        --ink-soft: #9fadb9;
+        --gold: #c9a227;
+        --gold-bright: #e3bc3f;
+        --gold-ink: #e3bc3f;
+        --line: #2a343f;
+        --demo-bg: #10161d;
+        --demo-ink: #e9eef3;
+        --switch-bg: rgba(255,255,255,0.08);
+        --switch-border: #3a4a5a;
+        --switch-active-bg: #e9eef3;
+        --switch-active-ink: #0a0e13;
+      }
+
+      * { box-sizing: border-box; }
+      html { scroll-behavior: smooth; }
+      body {
+        margin: 0;
+        font-family: "Barlow", system-ui, -apple-system, "Segoe UI", sans-serif;
+        background: var(--bg);
+        color: var(--ink);
+        line-height: 1.45;
+        padding-bottom: calc(72px + max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px)));
+        transition: background-color .25s ease, color .25s ease;
+      }
+      .servico, .info, .cta-fixo, .demo-bar, .loja, .clube, .nav-cats, footer { transition: background-color .25s ease, border-color .25s ease, color .25s ease; }
+      img { display: block; max-width: 100%; }
+      a { color: inherit; }
+      h1, h2, h3 { font-family: "Oswald", "Barlow", sans-serif; margin: 0; line-height: 1.15; }
+
+      .wrap { max-width: 1060px; margin: 0 auto; padding: 0 14px; }
+
+      /* Faixa de demonstração */
+      .demo-bar {
+        position: sticky;
+        top: 0;
+        z-index: 40;
+        background: var(--demo-bg);
+        color: var(--demo-ink);
+        text-align: center;
+        padding: 8px 14px;
+        font-weight: 700;
+        letter-spacing: 0.14em;
+        font-size: 0.9rem;
+        text-transform: uppercase;
+        border-bottom: 3px solid var(--gold);
+      }
+      .demo-bar small {
+        display: block;
+        letter-spacing: 0.02em;
+        text-transform: none;
+        font-weight: 600;
+        font-size: 0.76rem;
+        opacity: 0.85;
+      }
+      /* Troca de versão: branca / preta */
+      .theme-switch {
+        display: inline-flex;
+        gap: 4px;
+        margin-top: 8px;
+        padding: 4px;
+        background: var(--switch-bg);
+        border: 1px solid var(--switch-border);
+        border-radius: 999px;
+      }
+      .theme-btn {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        min-height: 36px;
+        padding: 7px 14px;
+        border: 0;
+        border-radius: 999px;
+        background: transparent;
+        color: var(--demo-ink);
+        font: inherit;
+        font-size: 0.86rem;
+        font-weight: 700;
+        letter-spacing: 0.01em;
+        text-transform: none;
+        cursor: pointer;
+      }
+      .theme-btn .swatch {
+        width: 15px; height: 15px; border-radius: 50%; flex: none;
+        border: 1px solid rgba(0,0,0,0.25);
+      }
+      .theme-btn .swatch-branca { background: #ffffff; }
+      .theme-btn .swatch-preta { background: #0a0e13; border-color: rgba(255,255,255,0.35); }
+      .theme-btn.is-active { background: var(--switch-active-bg); color: var(--switch-active-ink); }
+      .theme-btn:focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; }
+      @media (prefers-reduced-motion: reduce) {
+        html { scroll-behavior: auto; }
+        body, .servico, .info, .cta-fixo, .demo-bar, .loja, .clube, .nav-cats, footer { transition: none; }
+      }
+
+      /* Cabeçalho da loja (compacto, padrão marketplace) */
+      .loja {
+        background: var(--surface);
+        border-bottom: 1px solid var(--line);
+      }
+      .loja-inner {
+        display: flex;
+        align-items: center;
+        gap: 14px;
+        padding: 16px 0;
+      }
+      .loja .marca {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        width: 56px;
+        height: 56px;
+        flex: none;
+        border: 1px solid var(--gold);
+        border-radius: 50%;
+        font-family: "Oswald", sans-serif;
+        font-weight: 600;
+        font-size: 1.3rem;
+        color: var(--gold-ink);
+        background: var(--surface-2);
+      }
+      .loja h1 {
+        font-size: 1.55rem;
+        font-weight: 600;
+        text-transform: uppercase;
+        letter-spacing: 0.01em;
+      }
+      .loja h1 .gold { color: var(--gold-ink); }
+      .loja .meta {
+        margin: 2px 0 0;
+        color: var(--ink-soft);
+        font-size: 0.92rem;
+        font-weight: 500;
+      }
+      .loja .btn-wa-topo { margin-left: auto; flex: none; }
+      @media (max-width: 560px) {
+        .loja .btn-wa-topo { display: none; }
+      }
+      .btn {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 9px;
+        min-height: 46px;
+        padding: 11px 20px;
+        border-radius: 999px;
+        font-weight: 700;
+        font-size: 0.98rem;
+        text-decoration: none;
+        border: 2px solid transparent;
+        cursor: pointer;
+      }
+      .btn svg { width: 19px; height: 19px; flex: none; }
+      .btn-wa { background: var(--wa); color: var(--wa-ink); }
+      .btn-wa:active { filter: brightness(0.92); }
+      .btn-gold { background: transparent; color: var(--gold-ink); border-color: var(--gold); }
+
+      /* Navegação por seções */
+      .nav-cats {
+        background: var(--surface);
+        border-bottom: 1px solid var(--line);
+      }
+      .nav-cats .wrap {
+        display: flex;
+        gap: 4px;
+        overflow-x: auto;
+        scrollbar-width: none;
+      }
+      .nav-cats .wrap::-webkit-scrollbar { display: none; }
+      .nav-cats a {
+        padding: 10px 12px;
+        font-weight: 600;
+        font-size: 0.95rem;
+        text-decoration: none;
+        color: var(--ink-soft);
+        white-space: nowrap;
+        border-bottom: 2px solid transparent;
+      }
+      .nav-cats a:active, .nav-cats a:hover { color: var(--gold-ink); border-bottom-color: var(--gold); }
+
+      /* Busca (filtra os serviços, padrão marketplace) */
+      .busca { background: var(--surface); border-bottom: 1px solid var(--line); padding: 10px 0; }
+      .busca-in {
+        display: flex; align-items: center; gap: 8px;
+        background: var(--surface-2); border: 1px solid var(--line);
+        border-radius: 999px; padding: 0 16px; color: var(--ink-soft);
+      }
+      .busca input {
+        flex: 1 1 auto; min-width: 0;
+        border: 0; background: transparent; outline: none;
+        font: inherit; font-size: 0.98rem; color: var(--ink);
+        min-height: 44px;
+      }
+      .busca input::placeholder { color: var(--ink-soft); }
+
+      /* Chips de categoria (filtram os serviços) */
+      .cat-chips { display: flex; gap: 8px; flex-wrap: wrap; padding: 14px 0 0; }
+      .cat-chip {
+        border: 1px solid var(--line); border-radius: 999px;
+        padding: 7px 14px; font: inherit; font-size: 0.9rem; font-weight: 600;
+        color: var(--ink); background: var(--surface); cursor: pointer; min-height: 36px;
+      }
+      .cat-chip:hover { background: var(--surface-2); }
+      .cat-chip[aria-pressed="true"] { background: var(--gold); border-color: var(--gold); color: #ffffff; }
+      .no-results {
+        display: none;
+        border: 1px dashed var(--line); border-radius: var(--radius);
+        padding: 22px; text-align: center; color: var(--ink-soft); font-size: 0.97rem;
+        margin-top: 12px;
+      }
+      .no-results.show { display: block; }
+
+      /* Planos do Clube R.A */
+      .clube-planos { list-style: none; margin: 14px 0 0; padding: 0; display: grid; gap: 8px; }
+      .clube-planos li {
+        background: var(--surface-2); border: 1px solid var(--line);
+        border-radius: var(--radius); padding: 10px 14px; font-size: 0.98rem;
+      }
+      .clube-planos li strong { color: var(--gold-ink); }
+
+      /* Seções */
+      section { padding: 28px 0 4px; }
+      .sec-head { margin-bottom: 14px; }
+      .sec-head h2 {
+        font-size: 1.35rem;
+        font-weight: 600;
+        text-transform: uppercase;
+        letter-spacing: 0.01em;
+      }
+
+      /* Grade de serviços: cards uniformes, foto em cima */
+      .servicos {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 10px;
+      }
+      @media (min-width: 720px) {
+        .servicos { grid-template-columns: repeat(3, 1fr); gap: 14px; }
+      }
+      .servico {
+        background: var(--surface);
+        border: 1px solid var(--line);
+        border-radius: var(--radius);
+        overflow: hidden;
+        display: flex;
+        flex-direction: column;
+      }
+      .servico .foto { aspect-ratio: 4 / 3; overflow: hidden; background: var(--surface-2); }
+      .servico .foto img { width: 100%; height: 100%; object-fit: cover; }
+      .servico .corpo {
+        padding: 12px;
+        display: flex;
+        flex-direction: column;
+        flex: 1;
+      }
+      .servico h3 { font-size: 1.05rem; font-weight: 600; text-transform: uppercase; }
+      .servico p {
+        margin: 5px 0 0;
+        color: var(--ink-soft);
+        font-size: 0.9rem;
+        display: -webkit-box;
+        -webkit-line-clamp: 3;
+        -webkit-box-orient: vertical;
+        overflow: hidden;
+      }
+      .preco {
+        margin-top: auto;
+        padding-top: 10px;
+        font-weight: 700;
+        color: var(--gold-ink);
+        font-size: 0.98rem;
+      }
+      .btn-agendar {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 7px;
+        min-height: 42px;
+        margin-top: 10px;
+        padding: 9px 14px;
+        border-radius: 8px;
+        background: var(--wa);
+        color: var(--wa-ink);
+        font-weight: 700;
+        text-decoration: none;
+        font-size: 0.94rem;
+      }
+      .btn-agendar svg { width: 17px; height: 17px; }
+      .btn-agendar:active { filter: brightness(0.92); }
+
+      /* Clube R.A: faixa simples */
+      .clube {
+        margin-top: 28px;
+        background: var(--surface);
+        border-top: 1px solid var(--line);
+        border-bottom: 1px solid var(--line);
+        padding: 22px 0;
+      }
+      .clube-grid { display: grid; gap: 16px; align-items: center; }
+      @media (min-width: 720px) {
+        .clube-grid { grid-template-columns: 1fr 150px; gap: 28px; }
+      }
+      .clube h2 {
+        font-size: 1.35rem;
+        font-weight: 600;
+        text-transform: uppercase;
+      }
+      .clube h2 .gold { color: var(--gold-ink); }
+      .clube p { color: var(--ink-soft); margin: 8px 0 0; font-size: 0.97rem; max-width: 58ch; }
+      .clube .btn { margin-top: 16px; min-height: 44px; }
+      .clube-foto img {
+        width: 100%;
+        aspect-ratio: 4 / 3;
+        object-fit: cover;
+        border-radius: var(--radius);
+        border: 1px solid var(--line);
+      }
+      @media (min-width: 720px) {
+        .clube-foto img { aspect-ratio: 3 / 4; }
+      }
+
+      /* Galeria: grade limpa, sem legendas sobre a foto */
+      .galeria { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+      @media (min-width: 720px) { .galeria { grid-template-columns: repeat(5, 1fr); gap: 10px; } }
+      .galeria figure { margin: 0; border-radius: var(--radius); overflow: hidden; }
+      .galeria img { width: 100%; aspect-ratio: 1 / 1; object-fit: cover; }
+
+      /* Informações: lista compacta */
+      .infos {
+        background: var(--surface);
+        border: 1px solid var(--line);
+        border-radius: var(--radius);
+        overflow: hidden;
+      }
+      .info {
+        display: flex;
+        gap: 14px;
+        padding: 13px 16px;
+      }
+      .info + .info { border-top: 1px solid var(--line); }
+      .info .rotulo {
+        flex: 0 0 108px;
+        font-size: 0.8rem;
+        font-weight: 700;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+        color: var(--gold-ink);
+        padding-top: 3px;
+      }
+      .info .valor { font-size: 1rem; font-weight: 600; }
+      .info .valor a { text-decoration: none; border-bottom: 2px solid var(--gold); }
+      .info p { margin: 2px 0 0; color: var(--ink-soft); font-size: 0.92rem; }
+      @media (max-width: 480px) {
+        .info { flex-direction: column; gap: 2px; }
+        .info .rotulo { flex: none; padding-top: 0; }
+      }
+
+      footer {
+        margin-top: 32px;
+        background: var(--surface);
+        border-top: 1px solid var(--line);
+        color: var(--ink);
+        padding: 22px 0 24px;
+        text-align: center;
+      }
+      footer .nome { font-family: "Oswald", sans-serif; font-size: 1.15rem; text-transform: uppercase; letter-spacing: 0.03em; }
+      footer .nome .gold { color: var(--gold-ink); }
+      footer p { margin: 6px 0 0; color: var(--ink-soft); font-size: 0.9rem; }
+      footer a { color: var(--gold-ink); font-weight: 600; text-decoration: none; }
+
+      /* Barra fixa de agendamento */
+      .cta-fixo {
+        position: fixed;
+        left: 0; right: 0; bottom: 0;
+        z-index: 40;
+        background: var(--surface);
+        border-top: 1px solid var(--line);
+        padding: 10px 14px calc(10px + max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px)));
+        display: flex;
+        align-items: center;
+        gap: 12px;
+      }
+      .cta-fixo .txt { line-height: 1.25; }
+      .cta-fixo .txt strong { display: block; font-size: 0.96rem; }
+      .cta-fixo .txt span { font-size: 0.84rem; color: var(--ink-soft); }
+      .cta-fixo .btn { margin-left: auto; min-height: 46px; white-space: nowrap; }
+      @media (min-width: 720px) {
+        .cta-fixo { justify-content: center; }
+        .cta-fixo .btn { margin-left: 12px; }
+      }
+    </style>
+  </head>
+  <body>
+
+    <div class="demo-bar">
+      Demonstração
+      <small>Esta é uma vitrine de demonstração, não é o site final.</small>
+      <div class="theme-switch" role="group" aria-label="Escolher a versão da vitrine">
+        <button type="button" class="theme-btn is-active" data-set-theme="light" aria-pressed="true"><span class="swatch swatch-branca" aria-hidden="true"></span>Versão branca</button>
+        <button type="button" class="theme-btn" data-set-theme="dark" aria-pressed="false"><span class="swatch swatch-preta" aria-hidden="true"></span>Versão preta</button>
+      </div>
+    </div>
+
+    <header class="loja">
+      <div class="wrap loja-inner">
+        <span class="marca" aria-hidden="true">RA</span>
+        <div>
+          <h1>Barbearia <span class="gold">RA</span></h1>
+          <p class="meta">Recife, PE · Torre, Cordeiro e Madalena · Agendamento pelo WhatsApp</p>
+        </div>
+        <a class="btn btn-wa btn-wa-topo" href="https://wa.me/558185082010?text=Ol%C3%A1!%20Quero%20agendar%20um%20hor%C3%A1rio%20na%20Barbearia%20RA." target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2 22l5.25-1.38a9.9 9.9 0 0 0 4.79 1.22c5.46 0 9.9-4.45 9.9-9.91C21.95 6.45 17.5 2 12.04 2zm0 18.13a8.2 8.2 0 0 1-4.19-1.15l-.3-.18-3.12.82.83-3.04-.2-.31a8.2 8.2 0 0 1-1.26-4.38c0-4.54 3.7-8.24 8.24-8.24 4.54 0 8.24 3.7 8.24 8.24 0 4.55-3.7 8.24-8.24 8.24zm4.52-6.16c-.25-.13-1.47-.72-1.69-.81-.23-.08-.39-.12-.56.13-.16.24-.64.8-.78.97-.14.16-.29.18-.54.06-.25-.13-1.05-.38-1.99-1.23-.74-.66-1.23-1.47-1.38-1.72-.14-.25-.01-.38.11-.51.11-.11.25-.29.37-.43.12-.15.16-.25.25-.41.08-.17.04-.31-.02-.43-.06-.13-.56-1.35-.77-1.84-.2-.48-.41-.42-.56-.43h-.48c-.17 0-.43.06-.66.31-.22.25-.86.85-.86 2.07 0 1.22.89 2.4 1.01 2.56.13.17 1.75 2.67 4.23 3.74.59.26 1.05.41 1.41.52.59.19 1.13.16 1.56.1.48-.07 1.47-.6 1.67-1.18.21-.58.21-1.07.15-1.18-.06-.1-.23-.16-.48-.29z"/></svg>
+          Agendar
+        </a>
+      </div>
+    </header>
+
+    <div class="busca">
+      <div class="wrap">
+        <label class="busca-in">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+          <input type="search" id="service-search" placeholder="Buscar serviço" aria-label="Buscar serviço" autocomplete="off" />
+        </label>
+      </div>
+    </div>
+
+    <nav class="nav-cats" aria-label="Seções da vitrine">
+      <div class="wrap">
+        <a href="#servicos">Serviços</a>
+        <a href="#clube">Clube R.A</a>
+        <a href="#galeria">Galeria</a>
+        <a href="#informacoes">Informações</a>
+      </div>
+    </nav>
+
+    <main>
+      <section id="servicos">
+        <div class="wrap">
+          <div class="sec-head">
+            <h2>Serviços</h2>
+          </div>
+          <div class="cat-chips" role="group" aria-label="Filtrar serviços por categoria">
+            <button type="button" class="cat-chip" data-filter="todos" aria-pressed="true">Todos</button>
+            <button type="button" class="cat-chip" data-filter="corte" aria-pressed="false">Corte</button>
+            <button type="button" class="cat-chip" data-filter="barba" aria-pressed="false">Barba</button>
+            <button type="button" class="cat-chip" data-filter="kids" aria-pressed="false">Kids</button>
+            <button type="button" class="cat-chip" data-filter="terapia" aria-pressed="false">Terapia capilar</button>
+          </div>
+
+          <div class="servicos" id="services-grid">
+            <article class="servico" data-name="corte cabelo" data-category="corte">
+              <div class="foto">
+                <img src="assets/01-foto.jpg" alt="Barbeiro aplicando toalha quente em cliente na Barbearia RA" loading="lazy" />
+              </div>
+              <div class="corpo">
+                <h3>Corte</h3>
+                <p>Para renovar o visual ou só manter o corte em dia, do jeito que você gosta.</p>
+                <div class="preco">Consultar valor</div>
+                <a class="btn-agendar" href="https://wa.me/558185082010?text=Ol%C3%A1!%20Quero%20agendar%20um%20corte%20na%20Barbearia%20RA." target="_blank" rel="noopener">
+                  <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2 22l5.25-1.38a9.9 9.9 0 0 0 4.79 1.22c5.46 0 9.9-4.45 9.9-9.91C21.95 6.45 17.5 2 12.04 2zm0 18.13a8.2 8.2 0 0 1-4.19-1.15l-.3-.18-3.12.82.83-3.04-.2-.31a8.2 8.2 0 0 1-1.26-4.38c0-4.54 3.7-8.24 8.24-8.24 4.54 0 8.24 3.7 8.24 8.24 0 4.55-3.7 8.24-8.24 8.24zm4.52-6.16c-.25-.13-1.47-.72-1.69-.81-.23-.08-.39-.12-.56.13-.16.24-.64.8-.78.97-.14.16-.29.18-.54.06-.25-.13-1.05-.38-1.99-1.23-.74-.66-1.23-1.47-1.38-1.72-.14-.25-.01-.38.11-.51.11-.11.25-.29.37-.43.12-.15.16-.25.25-.41.08-.17.04-.31-.02-.43-.06-.13-.56-1.35-.77-1.84-.2-.48-.41-.42-.56-.43h-.48c-.17 0-.43.06-.66.31-.22.25-.86.85-.86 2.07 0 1.22.89 2.4 1.01 2.56.13.17 1.75 2.67 4.23 3.74.59.26 1.05.41 1.41.52.59.19 1.13.16 1.56.1.48-.07 1.47-.6 1.67-1.18.21-.58.21-1.07.15-1.18-.06-.1-.23-.16-.48-.29z"/></svg>
+                  Agendar
+                </a>
+              </div>
+            </article>
+
+            <article class="servico" data-name="barba" data-category="barba">
+              <div class="foto">
+                <img src="assets/02-foto.jpg" alt="Cliente com o corte pronto, sentado na cadeira da Barbearia RA" loading="lazy" />
+              </div>
+              <div class="corpo">
+                <h3>Barba</h3>
+                <p>Barba feita com toalha quente, no capricho, para sair de lá renovado.</p>
+                <div class="preco">Consultar valor</div>
+                <a class="btn-agendar" href="https://wa.me/558185082010?text=Ol%C3%A1!%20Quero%20agendar%20uma%20barba%20na%20Barbearia%20RA." target="_blank" rel="noopener">
+                  <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2 22l5.25-1.38a9.9 9.9 0 0 0 4.79 1.22c5.46 0 9.9-4.45 9.9-9.91C21.95 6.45 17.5 2 12.04 2zm0 18.13a8.2 8.2 0 0 1-4.19-1.15l-.3-.18-3.12.82.83-3.04-.2-.31a8.2 8.2 0 0 1-1.26-4.38c0-4.54 3.7-8.24 8.24-8.24 4.54 0 8.24 3.7 8.24 8.24 0 4.55-3.7 8.24-8.24 8.24zm4.52-6.16c-.25-.13-1.47-.72-1.69-.81-.23-.08-.39-.12-.56.13-.16.24-.64.8-.78.97-.14.16-.29.18-.54.06-.25-.13-1.05-.38-1.99-1.23-.74-.66-1.23-1.47-1.38-1.72-.14-.25-.01-.38.11-.51.11-.11.25-.29.37-.43.12-.15.16-.25.25-.41.08-.17.04-.31-.02-.43-.06-.13-.56-1.35-.77-1.84-.2-.48-.41-.42-.56-.43h-.48c-.17 0-.43.06-.66.31-.22.25-.86.85-.86 2.07 0 1.22.89 2.4 1.01 2.56.13.17 1.75 2.67 4.23 3.74.59.26 1.05.41 1.41.52.59.19 1.13.16 1.56.1.48-.07 1.47-.6 1.67-1.18.21-.58.21-1.07.15-1.18-.06-.1-.23-.16-.48-.29z"/></svg>
+                  Agendar
+                </a>
+              </div>
+            </article>
+
+            <article class="servico" data-name="terapia capilar barboterapia hidratacao limpeza de pele depilacao nasal botox" data-category="terapia">
+              <div class="foto">
+                <img src="assets/05-foto.jpg" alt="Cliente da Barbearia RA com o visual renovado" loading="lazy" />
+              </div>
+              <div class="corpo">
+                <h3>Terapia capilar</h3>
+                <p>Cuidado com o couro cabeludo e com os fios: barboterapia, hidratação, limpeza de pele e depilação nasal, com terapeuta capilar formado pela ABT.</p>
+                <div class="preco">Consultar valor</div>
+                <a class="btn-agendar" href="https://wa.me/558185082010?text=Ol%C3%A1!%20Quero%20agendar%20uma%20terapia%20capilar%20na%20Barbearia%20RA." target="_blank" rel="noopener">
+                  <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2 22l5.25-1.38a9.9 9.9 0 0 0 4.79 1.22c5.46 0 9.9-4.45 9.9-9.91C21.95 6.45 17.5 2 12.04 2zm0 18.13a8.2 8.2 0 0 1-4.19-1.15l-.3-.18-3.12.82.83-3.04-.2-.31a8.2 8.2 0 0 1-1.26-4.38c0-4.54 3.7-8.24 8.24-8.24 4.54 0 8.24 3.7 8.24 8.24 0 4.55-3.7 8.24-8.24 8.24zm4.52-6.16c-.25-.13-1.47-.72-1.69-.81-.23-.08-.39-.12-.56.13-.16.24-.64.8-.78.97-.14.16-.29.18-.54.06-.25-.13-1.05-.38-1.99-1.23-.74-.66-1.23-1.47-1.38-1.72-.14-.25-.01-.38.11-.51.11-.11.25-.29.37-.43.12-.15.16-.25.25-.41.08-.17.04-.31-.02-.43-.06-.13-.56-1.35-.77-1.84-.2-.48-.41-.42-.56-.43h-.48c-.17 0-.43.06-.66.31-.22.25-.86.85-.86 2.07 0 1.22.89 2.4 1.01 2.56.13.17 1.75 2.67 4.23 3.74.59.26 1.05.41 1.41.52.59.19 1.13.16 1.56.1.48-.07 1.47-.6 1.67-1.18.21-.58.21-1.07.15-1.18-.06-.1-.23-.16-.48-.29z"/></svg>
+                  Agendar
+                </a>
+              </div>
+            </article>
+
+            <article class="servico" data-name="corte kids infantil crianca" data-category="kids">
+              <div class="foto">
+                <img src="assets/06-corte-kids.jpg" alt="Família com criança após o corte kids na Barbearia RA, segurando o certificado do primeiro corte" loading="lazy" />
+              </div>
+              <div class="corpo">
+                <h3>Corte kids</h3>
+                <p>Corte para a criançada, com calma e cuidado para o pequeno sair feliz da cadeira.</p>
+                <div class="preco">Consultar valor</div>
+                <a class="btn-agendar" href="https://wa.me/558185082010?text=Ol%C3%A1!%20Quero%20agendar%20um%20corte%20kids%20na%20Barbearia%20RA." target="_blank" rel="noopener">
+                  <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2 22l5.25-1.38a9.9 9.9 0 0 0 4.79 1.22c5.46 0 9.9-4.45 9.9-9.91C21.95 6.45 17.5 2 12.04 2zm0 18.13a8.2 8.2 0 0 1-4.19-1.15l-.3-.18-3.12.82.83-3.04-.2-.31a8.2 8.2 0 0 1-1.26-4.38c0-4.54 3.7-8.24 8.24-8.24 4.54 0 8.24 3.7 8.24 8.24 0 4.55-3.7 8.24-8.24 8.24zm4.52-6.16c-.25-.13-1.47-.72-1.69-.81-.23-.08-.39-.12-.56.13-.16.24-.64.8-.78.97-.14.16-.29.18-.54.06-.25-.13-1.05-.38-1.99-1.23-.74-.66-1.23-1.47-1.38-1.72-.14-.25-.01-.38.11-.51.11-.11.25-.29.37-.43.12-.15.16-.25.25-.41.08-.17.04-.31-.02-.43-.06-.13-.56-1.35-.77-1.84-.2-.48-.41-.42-.56-.43h-.48c-.17 0-.43.06-.66.31-.22.25-.86.85-.86 2.07 0 1.22.89 2.4 1.01 2.56.13.17 1.75 2.67 4.23 3.74.59.26 1.05.41 1.41.52.59.19 1.13.16 1.56.1.48-.07 1.47-.6 1.67-1.18.21-.58.21-1.07.15-1.18-.06-.1-.23-.16-.48-.29z"/></svg>
+                  Agendar
+                </a>
+              </div>
+            </article>
+
+            <article class="servico" data-name="barboterapia toalha quente pele" data-category="terapia">
+              <div class="foto">
+                <img src="assets/03-clube-ra.jpg" alt="Cliente ao lado do barbeiro dentro da Barbearia RA" loading="lazy" />
+              </div>
+              <div class="corpo">
+                <h3>Barboterapia</h3>
+                <p>Tratamento com toalha quente e produtos próprios para cuidar da pele e da barba.</p>
+                <div class="preco">Consultar valor</div>
+                <a class="btn-agendar" href="https://wa.me/558185082010?text=Ol%C3%A1!%20Quero%20agendar%20uma%20barboterapia%20na%20Barbearia%20RA." target="_blank" rel="noopener">
+                  <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2 22l5.25-1.38a9.9 9.9 0 0 0 4.79 1.22c5.46 0 9.9-4.45 9.9-9.91C21.95 6.45 17.5 2 12.04 2zm0 18.13a8.2 8.2 0 0 1-4.19-1.15l-.3-.18-3.12.82.83-3.04-.2-.31a8.2 8.2 0 0 1-1.26-4.38c0-4.54 3.7-8.24 8.24-8.24 4.54 0 8.24 3.7 8.24 8.24 0 4.55-3.7 8.24-8.24 8.24zm4.52-6.16c-.25-.13-1.47-.72-1.69-.81-.23-.08-.39-.12-.56.13-.16.24-.64.8-.78.97-.14.16-.29.18-.54.06-.25-.13-1.05-.38-1.99-1.23-.74-.66-1.23-1.47-1.38-1.72-.14-.25-.01-.38.11-.51.11-.11.25-.29.37-.43.12-.15.16-.25.25-.41.08-.17.04-.31-.02-.43-.06-.13-.56-1.35-.77-1.84-.2-.48-.41-.42-.56-.43h-.48c-.17 0-.43.06-.66.31-.22.25-.86.85-.86 2.07 0 1.22.89 2.4 1.01 2.56.13.17 1.75 2.67 4.23 3.74.59.26 1.05.41 1.41.52.59.19 1.13.16 1.56.1.48-.07 1.47-.6 1.67-1.18.21-.58.21-1.07.15-1.18-.06-.1-.23-.16-.48-.29z"/></svg>
+                  Agendar
+                </a>
+              </div>
+            </article>
+          </div>
+          <p class="no-results" id="no-results">Nenhum serviço encontrado para essa busca.</p>
+        </div>
+      </section>
+
+      <div class="clube" id="clube">
+        <div class="wrap clube-grid">
+          <div>
+            <h2>Clube <span class="gold">R.A</span></h2>
+            <p>Clube de assinatura da Barbearia RA: cuide do visual com a frequência que você precisa, sem marcar de última hora.</p>
+            <ul class="clube-planos">
+              <li><strong>Corte ilimitado — R$ 69,99/mês</strong></li>
+              <li><strong>Corte + barba ilimitados — R$ 139,99/mês</strong></li>
+            </ul>
+            <p>Os dois planos dão 10% de desconto em outros serviços, preferência no agendamento e participação nos sorteios mensais. Também tem o Clube R.A Kids — chama no WhatsApp para saber como entrar.</p>
+            <a class="btn btn-gold" href="https://wa.me/558185082010?text=Ol%C3%A1!%20Quero%20saber%20como%20entrar%20no%20Clube%20R.A%20da%20Barbearia%20RA." target="_blank" rel="noopener">
+              <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2 22l5.25-1.38a9.9 9.9 0 0 0 4.79 1.22c5.46 0 9.9-4.45 9.9-9.91C21.95 6.45 17.5 2 12.04 2zm0 18.13a8.2 8.2 0 0 1-4.19-1.15l-.3-.18-3.12.82.83-3.04-.2-.31a8.2 8.2 0 0 1-1.26-4.38c0-4.54 3.7-8.24 8.24-8.24 4.54 0 8.24 3.7 8.24 8.24 0 4.55-3.7 8.24-8.24 8.24zm4.52-6.16c-.25-.13-1.47-.72-1.69-.81-.23-.08-.39-.12-.56.13-.16.24-.64.8-.78.97-.14.16-.29.18-.54.06-.25-.13-1.05-.38-1.99-1.23-.74-.66-1.23-1.47-1.38-1.72-.14-.25-.01-.38.11-.51.11-.11.25-.29.37-.43.12-.15.16-.25.25-.41.08-.17.04-.31-.02-.43-.06-.13-.56-1.35-.77-1.84-.2-.48-.41-.42-.56-.43h-.48c-.17 0-.43.06-.66.31-.22.25-.86.85-.86 2.07 0 1.22.89 2.4 1.01 2.56.13.17 1.75 2.67 4.23 3.74.59.26 1.05.41 1.41.52.59.19 1.13.16 1.56.1.48-.07 1.47-.6 1.67-1.18.21-.58.21-1.07.15-1.18-.06-.1-.23-.16-.48-.29z"/></svg>
+              Quero saber do Clube R.A
+            </a>
+          </div>
+          <div class="clube-foto">
+            <img src="assets/03-clube-ra.jpg" alt="Cliente do Clube R.A ao lado do barbeiro dentro da Barbearia RA" loading="lazy" />
+          </div>
+        </div>
+      </div>
+
+      <section id="galeria">
+        <div class="wrap">
+          <div class="sec-head">
+            <h2>Galeria</h2>
+          </div>
+          <div class="galeria">
+            <figure>
+              <img src="assets/02-foto.jpg" alt="Cliente com o corte pronto, sentado na cadeira da Barbearia RA" loading="lazy" />
+            </figure>
+            <figure>
+              <img src="assets/05-foto.jpg" alt="Cliente da Barbearia RA com o visual renovado" loading="lazy" />
+            </figure>
+            <figure>
+              <img src="assets/01-foto.jpg" alt="Barbeiro aplicando toalha quente em cliente durante o serviço de barba" loading="lazy" />
+            </figure>
+            <figure>
+              <img src="assets/06-corte-kids.jpg" alt="Família reunida na Barbearia RA depois do corte kids" loading="lazy" />
+            </figure>
+            <figure>
+              <img src="assets/03-clube-ra.jpg" alt="Membro do Clube R.A com o barbeiro na Barbearia RA" loading="lazy" />
+            </figure>
+          </div>
+        </div>
+      </section>
+
+      <section id="informacoes">
+        <div class="wrap">
+          <div class="sec-head">
+            <h2>Informações</h2>
+          </div>
+          <div class="infos">
+            <div class="info">
+              <div class="rotulo">Onde fica</div>
+              <div>
+                <div class="valor">Praça Professor Barreto Campêlo, 1245-A, Torre, Recife, PE — CEP 50710-290</div>
+                <p>Em frente à Praça da Torre. Atendimento nos bairros Torre, Cordeiro e Madalena. <a href="https://www.google.com/maps/search/?api=1&amp;query=Pra%C3%A7a+Professor+Barreto+Camp%C3%AAlo%2C+1245-A%2C+Torre%2C+Recife%2C+PE" target="_blank" rel="noopener">Ver no mapa</a></p>
+              </div>
+            </div>
+            <div class="info">
+              <div class="rotulo">Horário</div>
+              <div>
+                <div class="valor">Segunda a sábado, 09h às 19h</div>
+                <p>Agende seu horário pelo WhatsApp.</p>
+              </div>
+            </div>
+            <div class="info">
+              <div class="rotulo">Avaliação</div>
+              <div>
+                <div class="valor">5,0 no Google</div>
+                <p>Nota máxima com base em 1 avaliação.</p>
+              </div>
+            </div>
+            <div class="info">
+              <div class="rotulo">WhatsApp</div>
+              <div>
+                <div class="valor"><a href="https://wa.me/558185082010" target="_blank" rel="noopener">(81) 98508-2010</a></div>
+                <p>Agendamento e dúvidas direto pelo WhatsApp.</p>
+              </div>
+            </div>
+            <div class="info">
+              <div class="rotulo">Instagram</div>
+              <div>
+                <div class="valor"><a href="https://www.instagram.com/barbeariara" target="_blank" rel="noopener">@barbeariara</a></div>
+                <p>6.343 seguidores. Acompanhe o trabalho por lá.</p>
+              </div>
+            </div>
+            <div class="info">
+              <div class="rotulo">Quem comanda</div>
+              <div>
+                <div class="valor"><a href="https://www.instagram.com/rodrigodosanjosoficial" target="_blank" rel="noopener">@rodrigodosanjosoficial</a></div>
+                <p>CEO da Barbearia RA e terapeuta capilar formado pela ABT.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <div class="wrap">
+        <div class="nome">Barbearia <span class="gold">RA</span></div>
+        <p>Recife, PE · Torre, Cordeiro e Madalena · <a href="https://www.instagram.com/barbeariara" target="_blank" rel="noopener">@barbeariara</a> · <a href="https://wa.me/558185082010" target="_blank" rel="noopener">(81) 98508-2010</a></p>
+        <p>Página demonstrativa feita para apresentação.</p>
+      </div>
+    </footer>
+
+    <div class="cta-fixo">
+      <div class="txt">
+        <strong>Bora agendar?</strong>
+        <span>Resposta pelo WhatsApp</span>
+      </div>
+      <a class="btn btn-wa" href="https://wa.me/558185082010?text=Ol%C3%A1!%20Quero%20agendar%20um%20hor%C3%A1rio%20na%20Barbearia%20RA." target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2 22l5.25-1.38a9.9 9.9 0 0 0 4.79 1.22c5.46 0 9.9-4.45 9.9-9.91C21.95 6.45 17.5 2 12.04 2zm0 18.13a8.2 8.2 0 0 1-4.19-1.15l-.3-.18-3.12.82.83-3.04-.2-.31a8.2 8.2 0 0 1-1.26-4.38c0-4.54 3.7-8.24 8.24-8.24 4.54 0 8.24 3.7 8.24 8.24 0 4.55-3.7 8.24-8.24 8.24zm4.52-6.16c-.25-.13-1.47-.72-1.69-.81-.23-.08-.39-.12-.56.13-.16.24-.64.8-.78.97-.14.16-.29.18-.54.06-.25-.13-1.05-.38-1.99-1.23-.74-.66-1.23-1.47-1.38-1.72-.14-.25-.01-.38.11-.51.11-.11.25-.29.37-.43.12-.15.16-.25.25-.41.08-.17.04-.31-.02-.43-.06-.13-.56-1.35-.77-1.84-.2-.48-.41-.42-.56-.43h-.48c-.17 0-.43.06-.66.31-.22.25-.86.85-.86 2.07 0 1.22.89 2.4 1.01 2.56.13.17 1.75 2.67 4.23 3.74.59.26 1.05.41 1.41.52.59.19 1.13.16 1.56.1.48-.07 1.47-.6 1.67-1.18.21-.58.21-1.07.15-1.18-.06-.1-.23-.16-.48-.29z"/></svg>
+        Agendar
+      </a>
+    </div>
+
+    <script>
+      (function () {
+        var root = document.documentElement;
+        var buttons = document.querySelectorAll("[data-set-theme]");
+        function setTheme(name) {
+          root.setAttribute("data-theme", name);
+          buttons.forEach(function (btn) {
+            var active = btn.getAttribute("data-set-theme") === name;
+            btn.classList.toggle("is-active", active);
+            btn.setAttribute("aria-pressed", active ? "true" : "false");
+          });
+        }
+        buttons.forEach(function (btn) {
+          btn.addEventListener("click", function () {
+            setTheme(btn.getAttribute("data-set-theme"));
+          });
+        });
+        setTheme("light");
+
+        var input = document.getElementById("service-search");
+        var cards = document.querySelectorAll("#services-grid .servico");
+        var empty = document.getElementById("no-results");
+        var chips = document.querySelectorAll(".cat-chip");
+        var activeFilter = "todos";
+        function normalize(text) {
+          return text.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "");
+        }
+        function applyFilters(scroll) {
+          var query = normalize(input.value.trim());
+          var visible = 0;
+          cards.forEach(function (card) {
+            var matchSearch = !query || normalize(card.getAttribute("data-name") + " " + card.querySelector("h3").textContent).indexOf(query) !== -1;
+            var matchCat = activeFilter === "todos" || card.getAttribute("data-category") === activeFilter;
+            var match = matchSearch && matchCat;
+            card.style.display = match ? "" : "none";
+            if (match) visible++;
+          });
+          empty.classList.toggle("show", visible === 0);
+          if (scroll) {
+            document.getElementById("servicos").scrollIntoView({ block: "start" });
+          }
+        }
+        input.addEventListener("input", function () {
+          applyFilters(!!normalize(input.value.trim()));
+        });
+        chips.forEach(function (chip) {
+          chip.addEventListener("click", function () {
+            activeFilter = chip.getAttribute("data-filter");
+            chips.forEach(function (c) {
+              c.setAttribute("aria-pressed", c === chip ? "true" : "false");
+            });
+            applyFilters(false);
+          });
+        });
+      })();
+    </script>
+  </body>
+</html>
