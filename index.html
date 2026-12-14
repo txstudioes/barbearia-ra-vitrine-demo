@@ -343,37 +343,58 @@
       .btn-agendar svg { width: 17px; height: 17px; }
       .btn-agendar:active { filter: brightness(0.92); }
 
-      /* Clube R.A: faixa simples */
+      /* Clube R.A e Kids: foto real como plano de fundo da seção,
+         gradiente escuro por cima e texto legível sobre a foto.
+         Escuro nas duas versões, igual ao banner da promoção. */
+      .clube, #kids {
+        color: #f5efe0;
+        border: none;
+        background-color: #0d0d0f;
+        background-size: cover;
+        background-repeat: no-repeat;
+      }
       .clube {
         margin-top: 44px;
-        background: var(--surface);
-        border-top: 1px solid var(--line);
-        border-bottom: 1px solid var(--line);
-        padding: 32px 0;
+        padding: 200px 0 32px;
+        background-image:
+          linear-gradient(180deg, rgba(10,10,12,0.05) 0%, rgba(10,10,12,0.45) 38%, rgba(10,10,12,0.88) 68%, rgba(10,10,12,0.96) 100%),
+          url("assets/03-clube-ra-fundo.jpg");
+        background-position: 50% 12%;
       }
-      .clube-grid { display: grid; gap: 16px; align-items: center; }
+      #kids {
+        padding: 240px 0 32px;
+        background-image:
+          linear-gradient(180deg, rgba(10,10,12,0.05) 0%, rgba(10,10,12,0.40) 34%, rgba(10,10,12,0.88) 66%, rgba(10,10,12,0.96) 100%),
+          url("assets/06-corte-kids-fundo.jpg");
+        background-position: 50% 10%;
+      }
+      .clube-grid, #kids .destaque-grid { display: grid; gap: 16px; }
+      .clube-grid > div, #kids .destaque-grid > div { max-width: 620px; }
       @media (min-width: 720px) {
-        .clube-grid { grid-template-columns: 1fr 150px; gap: 28px; }
+        .clube { padding: 260px 0 40px; background-position: 50% 8%; }
+        #kids { padding: 300px 0 40px; background-position: 50% 12%; }
+        #kids .destaque-grid { grid-template-columns: 1fr; }
       }
-      .clube h2 {
-        font-size: 1.35rem;
+      .clube h2, #kids h2 {
+        font-size: clamp(1.5rem, 5vw, 2rem);
         font-weight: 600;
         text-transform: uppercase;
+        color: #ffffff;
       }
-      .clube h2 .gold { color: var(--gold-ink); }
-      .clube p { color: var(--ink-soft); margin: 8px 0 0; font-size: 0.97rem; max-width: 58ch; }
-      .clube .btn { margin-top: 16px; min-height: 44px; }
-      .clube-foto img {
-        width: 100%;
-        aspect-ratio: 4 / 3;
-        object-fit: cover;
-        object-position: 50% 25%;
-        border-radius: var(--radius);
-        border: 1px solid var(--line);
+      .clube h2 .gold, #kids h2 .gold { color: #e3bc3f; }
+      .clube p, #kids p { color: #ece3cd; margin: 8px 0 0; font-size: 0.98rem; max-width: 56ch; }
+      .clube .btn, #kids .btn { margin-top: 16px; min-height: 46px; }
+      .clube .btn-gold, #kids .btn-gold {
+        color: #e3bc3f;
+        border-color: #c9a227;
+        background: rgba(13,13,15,0.55);
       }
-      @media (min-width: 720px) {
-        .clube-foto img { aspect-ratio: 3 / 4; }
+      .clube-planos li {
+        background: rgba(13,13,15,0.72);
+        border: 1px solid rgba(201,162,39,0.55);
+        color: #ffffff;
       }
+      .clube-planos li strong { color: #e3bc3f; }
 
       /* Informações: lista compacta */
       .infos {
@@ -647,16 +668,6 @@
       .destaque p { color: var(--ink-soft); margin: 8px 0 0; font-size: 0.97rem; max-width: 58ch; }
       .destaque .btn { margin-top: 16px; min-height: 44px; }
       .destaque-ctas { display: flex; gap: 10px; flex-wrap: wrap; }
-      .destaque-foto img {
-        width: 100%;
-        aspect-ratio: 4 / 3;
-        object-fit: cover;
-        border-radius: var(--radius);
-        border: 1px solid var(--line);
-      }
-      @media (min-width: 720px) {
-        .destaque-foto img { aspect-ratio: 3 / 4; }
-      }
       .tratamentos { list-style: none; margin: 14px 0 0; padding: 0; display: flex; gap: 8px; flex-wrap: wrap; }
       .tratamentos li {
         border: 1px solid var(--gold);
@@ -830,9 +841,6 @@
               Quero saber do Clube R.A
             </a>
           </div>
-          <div class="clube-foto">
-            <img src="assets/03-clube-ra-recorte.jpg" width="670" height="596" alt="Cliente do Clube R.A ao lado do barbeiro dentro da Barbearia RA" loading="lazy" />
-          </div>
         </div>
       </div>
 
@@ -846,9 +854,6 @@
               <a class="btn btn-agendar-hero" href="#agendamento" data-agendar-servico="Corte Kids">Agendar corte kids</a>
               <a class="btn btn-gold" href="https://wa.me/558185082010?text=Ol%C3%A1!%20Quero%20saber%20como%20entrar%20no%20Clube%20R.A%20Kids." target="_blank" rel="noopener">Saber do Clube Kids</a>
             </div>
-          </div>
-          <div class="destaque-foto">
-            <img src="assets/06-corte-kids.jpg" width="960" height="1200" alt="Família com criança após o corte kids na Barbearia RA, segurando o certificado do primeiro corte" loading="lazy" />
           </div>
         </div>
       </section>
