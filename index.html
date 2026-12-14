@@ -520,6 +520,56 @@
       .agendar-alt a { color: var(--gold-ink); font-weight: 700; }
       .cta-fixo .btn-agendar-fixo { background: var(--gold); color: #fff; }
       .cta-fixo .btn-wa-fixo { padding: 11px 14px; }
+
+      /* Promoção real do Instagram: primeiro corte com 50% de desconto.
+         Bloco escuro pontual no preto e dourado da identidade dele,
+         sem pesar a base clara da vitrine. Igual nas duas versões. */
+      .promo { margin-top: 18px; }
+      .promo-card {
+        background: #0d0d0f;
+        border: 1.5px solid var(--gold-bright);
+        border-radius: var(--radius);
+        padding: 22px 20px;
+        text-align: center;
+        color: #f5efe0;
+      }
+      .promo-selo {
+        margin: 0 0 6px;
+        font-size: 0.78rem;
+        font-weight: 700;
+        letter-spacing: 0.22em;
+        text-transform: uppercase;
+        color: var(--gold-bright);
+      }
+      .promo-card h2 {
+        font-size: clamp(1.5rem, 6vw, 2.1rem);
+        font-weight: 600;
+        text-transform: uppercase;
+        letter-spacing: 0.01em;
+        color: #ffffff;
+      }
+      .promo-card h2 .promo-off { color: var(--gold-bright); white-space: nowrap; }
+      .promo-apoio { margin: 8px auto 0; color: #cfc7b4; font-size: 0.95rem; max-width: 46ch; }
+      .promo-btn {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        margin-top: 16px;
+        min-height: 50px;
+        padding: 12px 24px;
+        border-radius: 999px;
+        background: var(--gold-bright);
+        color: #141005;
+        font-weight: 700;
+        font-size: 1rem;
+        text-decoration: none;
+      }
+      .promo-btn:active { filter: brightness(0.92); }
+      .promo-btn:focus-visible { outline: 2px solid #ffffff; outline-offset: 2px; }
+      @media (min-width: 720px) {
+        .promo { margin-top: 24px; }
+        .promo-card { padding: 30px 28px; }
+      }
     </style>
   </head>
   <body>
@@ -567,6 +617,17 @@
     </nav>
 
     <main>
+      <section class="promo" aria-label="Promoção: primeiro corte com 50% de desconto">
+        <div class="wrap">
+          <div class="promo-card">
+            <p class="promo-selo">Promoção</p>
+            <h2>Primeiro corte com <span class="promo-off">50% de desconto</span></h2>
+            <p class="promo-apoio">Promoção para novos clientes, direto do nosso Instagram.</p>
+            <a class="promo-btn" href="#agendamento" data-agendar-servico="Corte">Aproveitar o desconto e agendar</a>
+          </div>
+        </div>
+      </section>
+
       <section id="servicos">
         <div class="wrap">
           <div class="sec-head">
