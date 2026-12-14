@@ -284,7 +284,7 @@
         display: flex;
         flex-direction: column;
       }
-      .servico .foto { aspect-ratio: 4 / 3; overflow: hidden; background: var(--surface-2); }
+      .servico .foto { aspect-ratio: 4 / 5; overflow: hidden; background: var(--surface-2); }
       .servico .foto img { width: 100%; height: 100%; object-fit: cover; }
       .servico .corpo {
         padding: 12px;
@@ -351,6 +351,7 @@
         width: 100%;
         aspect-ratio: 4 / 3;
         object-fit: cover;
+        object-position: 50% 25%;
         border-radius: var(--radius);
         border: 1px solid var(--line);
       }
@@ -360,9 +361,9 @@
 
       /* Galeria: grade limpa, sem legendas sobre a foto */
       .galeria { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
-      @media (min-width: 720px) { .galeria { grid-template-columns: repeat(5, 1fr); gap: 10px; } }
+      @media (min-width: 720px) { .galeria { grid-template-columns: repeat(4, 1fr); gap: 10px; } }
       .galeria figure { margin: 0; border-radius: var(--radius); overflow: hidden; }
-      .galeria img { width: 100%; aspect-ratio: 1 / 1; object-fit: cover; }
+      .galeria img { width: 100%; aspect-ratio: 3 / 4; object-fit: cover; }
 
       /* Informações: lista compacta */
       .infos {
@@ -582,7 +583,7 @@
           <div class="servicos" id="services-grid">
             <article class="servico" data-name="corte cabelo" data-category="corte">
               <div class="foto">
-                <img src="assets/01-foto.jpg" alt="Barbeiro aplicando toalha quente em cliente na Barbearia RA" loading="lazy" />
+                <img src="assets/02-foto.jpg" alt="Cliente com o corte pronto, sentado na cadeira da Barbearia RA" loading="lazy" style="object-position: 50% 0%" />
               </div>
               <div class="corpo">
                 <h3>Corte</h3>
@@ -597,7 +598,7 @@
 
             <article class="servico" data-name="barba" data-category="barba">
               <div class="foto">
-                <img src="assets/02-foto.jpg" alt="Cliente com o corte pronto, sentado na cadeira da Barbearia RA" loading="lazy" />
+                <img src="assets/01-foto.jpg" alt="Barbeiro aplicando toalha quente em cliente durante o serviço de barba na Barbearia RA" loading="lazy" style="object-position: 50% 35%" />
               </div>
               <div class="corpo">
                 <h3>Barba</h3>
@@ -611,9 +612,6 @@
             </article>
 
             <article class="servico" data-name="terapia capilar barboterapia hidratacao limpeza de pele depilacao nasal botox" data-category="terapia">
-              <div class="foto">
-                <img src="assets/05-foto.jpg" alt="Cliente da Barbearia RA com o visual renovado" loading="lazy" />
-              </div>
               <div class="corpo">
                 <h3>Terapia capilar</h3>
                 <p>Cuidado com o couro cabeludo e com os fios: barboterapia, hidratação, limpeza de pele e depilação nasal, com terapeuta capilar formado pela ABT.</p>
@@ -641,9 +639,6 @@
             </article>
 
             <article class="servico" data-name="barboterapia toalha quente pele" data-category="terapia">
-              <div class="foto">
-                <img src="assets/03-clube-ra.jpg" alt="Cliente ao lado do barbeiro dentro da Barbearia RA" loading="lazy" />
-              </div>
               <div class="corpo">
                 <h3>Barboterapia</h3>
                 <p>Tratamento com toalha quente e produtos próprios para cuidar da pele e da barba.</p>
@@ -750,7 +745,7 @@
             </a>
           </div>
           <div class="clube-foto">
-            <img src="assets/03-clube-ra.jpg" alt="Cliente do Clube R.A ao lado do barbeiro dentro da Barbearia RA" loading="lazy" />
+            <img src="assets/03-clube-ra-recorte.jpg" alt="Cliente do Clube R.A ao lado do barbeiro dentro da Barbearia RA" loading="lazy" />
           </div>
         </div>
       </div>
@@ -762,19 +757,16 @@
           </div>
           <div class="galeria">
             <figure>
-              <img src="assets/02-foto.jpg" alt="Cliente com o corte pronto, sentado na cadeira da Barbearia RA" loading="lazy" />
+              <img src="assets/02-foto.jpg" alt="Cliente com o corte pronto, sentado na cadeira da Barbearia RA" loading="lazy" style="object-position: 50% 0%" />
             </figure>
             <figure>
-              <img src="assets/05-foto.jpg" alt="Cliente da Barbearia RA com o visual renovado" loading="lazy" />
-            </figure>
-            <figure>
-              <img src="assets/01-foto.jpg" alt="Barbeiro aplicando toalha quente em cliente durante o serviço de barba" loading="lazy" />
+              <img src="assets/01-foto.jpg" alt="Barbeiro aplicando toalha quente em cliente durante o serviço de barba" loading="lazy" style="object-position: 50% 35%" />
             </figure>
             <figure>
               <img src="assets/06-corte-kids.jpg" alt="Família reunida na Barbearia RA depois do corte kids" loading="lazy" />
             </figure>
             <figure>
-              <img src="assets/03-clube-ra.jpg" alt="Membro do Clube R.A com o barbeiro na Barbearia RA" loading="lazy" />
+              <img src="assets/03-clube-ra-recorte.jpg" alt="Membro do Clube R.A com o barbeiro na Barbearia RA" loading="lazy" style="object-position: 50% 20%" />
             </figure>
           </div>
         </div>
