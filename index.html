@@ -299,39 +299,7 @@
         border-bottom: 2px solid transparent;
       }
       .nav-cats a:active, .nav-cats a:hover { color: var(--gold-ink); border-bottom-color: var(--gold); }
-
-      /* Busca (filtra os serviços, padrão marketplace) */
-      .busca { background: var(--surface); border-bottom: 1px solid var(--line); padding: 10px 0; }
-      .busca-in {
-        display: flex; align-items: center; gap: 8px;
-        background: var(--surface-2); border: 1px solid var(--line);
-        border-radius: 999px; padding: 0 16px; color: var(--ink-soft);
-      }
-      .busca input {
-        flex: 1 1 auto; min-width: 0;
-        border: 0; background: transparent; outline: none;
-        font: inherit; font-size: 0.98rem; color: var(--ink);
-        min-height: 44px;
-      }
-      .busca input::placeholder { color: var(--ink-soft); }
-
-      /* Chips de categoria (filtram os serviços) */
-      .cat-chips { display: flex; gap: 8px; flex-wrap: wrap; padding: 14px 0 0; }
-      .cat-chip {
-        border: 1px solid var(--line); border-radius: 999px;
-        padding: 7px 14px; font: inherit; font-size: 0.9rem; font-weight: 600;
-        color: var(--ink); background: var(--surface); cursor: pointer; min-height: 36px;
-      }
-      .cat-chip:hover { background: var(--surface-2); }
-      .cat-chip[aria-pressed="true"] { background: var(--gold); border-color: var(--gold); color: #ffffff; }
-      .no-results {
-        display: none;
-        border: 1px dashed var(--line); border-radius: var(--radius);
-        padding: 22px; text-align: center; color: var(--ink-soft); font-size: 0.97rem;
-        margin-top: 12px;
-      }
-      .no-results.show { display: block; }
-
+ R.A */
       /* Planos do Clube R.A */
       .clube-planos { list-style: none; margin: 14px 0 0; padding: 0; display: grid; gap: 8px; }
       .clube-planos li {
@@ -341,8 +309,8 @@
       .clube-planos li strong { color: var(--gold-ink); }
 
       /* Seções */
-      section { padding: 28px 0 4px; }
-      .sec-head { margin-bottom: 14px; }
+      section { padding: 44px 0 8px; }
+      .sec-head { margin-bottom: 20px; }
       .sec-head h2 {
         font-size: 1.35rem;
         font-weight: 600;
@@ -350,41 +318,6 @@
         letter-spacing: 0.01em;
       }
 
-      /* Grade de serviços: cards uniformes, foto em cima */
-      .servicos {
-        display: grid;
-        grid-template-columns: 1fr 1fr;
-        gap: 10px;
-      }
-      @media (min-width: 720px) {
-        .servicos { grid-template-columns: repeat(3, 1fr); gap: 14px; }
-      }
-      .servico {
-        background: var(--surface);
-        border: 1px solid var(--line);
-        border-radius: var(--radius);
-        overflow: hidden;
-        display: flex;
-        flex-direction: column;
-      }
-      .servico .foto { aspect-ratio: 4 / 5; overflow: hidden; background: var(--surface-2); }
-      .servico .foto img { width: 100%; height: 100%; object-fit: cover; }
-      .servico .corpo {
-        padding: 12px;
-        display: flex;
-        flex-direction: column;
-        flex: 1;
-      }
-      .servico h3 { font-size: 1.05rem; font-weight: 600; text-transform: uppercase; }
-      .servico p {
-        margin: 5px 0 0;
-        color: var(--ink-soft);
-        font-size: 0.9rem;
-        display: -webkit-box;
-        -webkit-line-clamp: 3;
-        -webkit-box-orient: vertical;
-        overflow: hidden;
-      }
       .preco {
         margin-top: auto;
         padding-top: 10px;
@@ -412,11 +345,11 @@
 
       /* Clube R.A: faixa simples */
       .clube {
-        margin-top: 28px;
+        margin-top: 44px;
         background: var(--surface);
         border-top: 1px solid var(--line);
         border-bottom: 1px solid var(--line);
-        padding: 22px 0;
+        padding: 32px 0;
       }
       .clube-grid { display: grid; gap: 16px; align-items: center; }
       @media (min-width: 720px) {
@@ -441,12 +374,6 @@
       @media (min-width: 720px) {
         .clube-foto img { aspect-ratio: 3 / 4; }
       }
-
-      /* Galeria: grade limpa, sem legendas sobre a foto */
-      .galeria { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
-      @media (min-width: 720px) { .galeria { grid-template-columns: repeat(4, 1fr); gap: 10px; } }
-      .galeria figure { margin: 0; border-radius: var(--radius); overflow: hidden; }
-      .galeria img { width: 100%; aspect-ratio: 3 / 4; object-fit: cover; }
 
       /* Informações: lista compacta */
       .infos {
@@ -790,26 +717,13 @@
           </div>
         </div>
       </div>
-    </header>
-
-    <div class="busca">
-      <div class="wrap">
-        <label class="busca-in">
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
-          <input type="search" id="service-search" placeholder="Buscar serviço" aria-label="Buscar serviço" autocomplete="off" />
-        </label>
-      </div>
-    </div>
-
-    <nav class="nav-cats" aria-label="Seções da vitrine">
+    </header><nav class="nav-cats" aria-label="Seções da vitrine">
       <div class="wrap">
         <a href="#promocao">Promoção</a>
         <a href="#agendamento">Agendar horário</a>
-        <a href="#servicos">Serviços</a>
         <a href="#clube">Clube R.A</a>
         <a href="#kids">Kids</a>
         <a href="#terapia">Terapia capilar</a>
-        <a href="#galeria">Galeria</a>
         <a href="#informacoes">Localização e contato</a>
       </div>
     </nav>
@@ -900,93 +814,6 @@
         </div>
       </section>
 
-      <section id="servicos">
-        <div class="wrap">
-          <div class="sec-head">
-            <h2>Serviços</h2>
-          </div>
-          <div class="cat-chips" role="group" aria-label="Filtrar serviços por categoria">
-            <button type="button" class="cat-chip" data-filter="todos" aria-pressed="true">Todos</button>
-            <button type="button" class="cat-chip" data-filter="corte" aria-pressed="false">Corte</button>
-            <button type="button" class="cat-chip" data-filter="barba" aria-pressed="false">Barba</button>
-            <button type="button" class="cat-chip" data-filter="kids" aria-pressed="false">Kids</button>
-            <button type="button" class="cat-chip" data-filter="terapia" aria-pressed="false">Terapia capilar</button>
-          </div>
-
-          <div class="servicos" id="services-grid">
-            <article class="servico" data-name="corte cabelo" data-category="corte">
-              <div class="foto">
-                <img src="assets/02-foto.jpg" width="900" height="1200" alt="Cliente com o corte pronto, sentado na cadeira da Barbearia RA" loading="lazy" style="object-position: 50% 0%" />
-              </div>
-              <div class="corpo">
-                <h3>Corte</h3>
-                <p>Para renovar o visual ou só manter o corte em dia, do jeito que você gosta.</p>
-                <div class="preco">Consultar valor</div>
-                <a class="btn-agendar" href="#agendamento" data-agendar-servico="Corte">
-                  <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2 22l5.25-1.38a9.9 9.9 0 0 0 4.79 1.22c5.46 0 9.9-4.45 9.9-9.91C21.95 6.45 17.5 2 12.04 2zm0 18.13a8.2 8.2 0 0 1-4.19-1.15l-.3-.18-3.12.82.83-3.04-.2-.31a8.2 8.2 0 0 1-1.26-4.38c0-4.54 3.7-8.24 8.24-8.24 4.54 0 8.24 3.7 8.24 8.24 0 4.55-3.7 8.24-8.24 8.24zm4.52-6.16c-.25-.13-1.47-.72-1.69-.81-.23-.08-.39-.12-.56.13-.16.24-.64.8-.78.97-.14.16-.29.18-.54.06-.25-.13-1.05-.38-1.99-1.23-.74-.66-1.23-1.47-1.38-1.72-.14-.25-.01-.38.11-.51.11-.11.25-.29.37-.43.12-.15.16-.25.25-.41.08-.17.04-.31-.02-.43-.06-.13-.56-1.35-.77-1.84-.2-.48-.41-.42-.56-.43h-.48c-.17 0-.43.06-.66.31-.22.25-.86.85-.86 2.07 0 1.22.89 2.4 1.01 2.56.13.17 1.75 2.67 4.23 3.74.59.26 1.05.41 1.41.52.59.19 1.13.16 1.56.1.48-.07 1.47-.6 1.67-1.18.21-.58.21-1.07.15-1.18-.06-.1-.23-.16-.48-.29z"/></svg>
-                  Agendar
-                </a>
-              </div>
-            </article>
-
-            <article class="servico" data-name="barba" data-category="barba">
-              <div class="foto">
-                <img src="assets/01-foto.jpg" width="900" height="1200" alt="Barbeiro aplicando toalha quente em cliente durante o serviço de barba na Barbearia RA" loading="lazy" style="object-position: 50% 35%" />
-              </div>
-              <div class="corpo">
-                <h3>Barba</h3>
-                <p>Barba feita com toalha quente, no capricho, para sair de lá renovado.</p>
-                <div class="preco">Consultar valor</div>
-                <a class="btn-agendar" href="#agendamento" data-agendar-servico="Barba">
-                  <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2 22l5.25-1.38a9.9 9.9 0 0 0 4.79 1.22c5.46 0 9.9-4.45 9.9-9.91C21.95 6.45 17.5 2 12.04 2zm0 18.13a8.2 8.2 0 0 1-4.19-1.15l-.3-.18-3.12.82.83-3.04-.2-.31a8.2 8.2 0 0 1-1.26-4.38c0-4.54 3.7-8.24 8.24-8.24 4.54 0 8.24 3.7 8.24 8.24 0 4.55-3.7 8.24-8.24 8.24zm4.52-6.16c-.25-.13-1.47-.72-1.69-.81-.23-.08-.39-.12-.56.13-.16.24-.64.8-.78.97-.14.16-.29.18-.54.06-.25-.13-1.05-.38-1.99-1.23-.74-.66-1.23-1.47-1.38-1.72-.14-.25-.01-.38.11-.51.11-.11.25-.29.37-.43.12-.15.16-.25.25-.41.08-.17.04-.31-.02-.43-.06-.13-.56-1.35-.77-1.84-.2-.48-.41-.42-.56-.43h-.48c-.17 0-.43.06-.66.31-.22.25-.86.85-.86 2.07 0 1.22.89 2.4 1.01 2.56.13.17 1.75 2.67 4.23 3.74.59.26 1.05.41 1.41.52.59.19 1.13.16 1.56.1.48-.07 1.47-.6 1.67-1.18.21-.58.21-1.07.15-1.18-.06-.1-.23-.16-.48-.29z"/></svg>
-                  Agendar
-                </a>
-              </div>
-            </article>
-
-            <article class="servico" data-name="terapia capilar barboterapia hidratacao limpeza de pele depilacao nasal botox" data-category="terapia">
-              <div class="corpo">
-                <h3>Terapia capilar</h3>
-                <p>Cuidado com o couro cabeludo e com os fios: barboterapia, hidratação, limpeza de pele e depilação nasal, com terapeuta capilar formado pela ABT.</p>
-                <div class="preco">Consultar valor</div>
-                <a class="btn-agendar" href="#agendamento">
-                  <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2 22l5.25-1.38a9.9 9.9 0 0 0 4.79 1.22c5.46 0 9.9-4.45 9.9-9.91C21.95 6.45 17.5 2 12.04 2zm0 18.13a8.2 8.2 0 0 1-4.19-1.15l-.3-.18-3.12.82.83-3.04-.2-.31a8.2 8.2 0 0 1-1.26-4.38c0-4.54 3.7-8.24 8.24-8.24 4.54 0 8.24 3.7 8.24 8.24 0 4.55-3.7 8.24-8.24 8.24zm4.52-6.16c-.25-.13-1.47-.72-1.69-.81-.23-.08-.39-.12-.56.13-.16.24-.64.8-.78.97-.14.16-.29.18-.54.06-.25-.13-1.05-.38-1.99-1.23-.74-.66-1.23-1.47-1.38-1.72-.14-.25-.01-.38.11-.51.11-.11.25-.29.37-.43.12-.15.16-.25.25-.41.08-.17.04-.31-.02-.43-.06-.13-.56-1.35-.77-1.84-.2-.48-.41-.42-.56-.43h-.48c-.17 0-.43.06-.66.31-.22.25-.86.85-.86 2.07 0 1.22.89 2.4 1.01 2.56.13.17 1.75 2.67 4.23 3.74.59.26 1.05.41 1.41.52.59.19 1.13.16 1.56.1.48-.07 1.47-.6 1.67-1.18.21-.58.21-1.07.15-1.18-.06-.1-.23-.16-.48-.29z"/></svg>
-                  Agendar
-                </a>
-              </div>
-            </article>
-
-            <article class="servico" data-name="corte kids infantil crianca" data-category="kids">
-              <div class="foto">
-                <img src="assets/06-corte-kids.jpg" width="960" height="1200" alt="Família com criança após o corte kids na Barbearia RA, segurando o certificado do primeiro corte" loading="lazy" />
-              </div>
-              <div class="corpo">
-                <h3>Corte kids</h3>
-                <p>Corte para a criançada, com calma e cuidado para o pequeno sair feliz da cadeira.</p>
-                <div class="preco">Consultar valor</div>
-                <a class="btn-agendar" href="#agendamento" data-agendar-servico="Corte Kids">
-                  <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2 22l5.25-1.38a9.9 9.9 0 0 0 4.79 1.22c5.46 0 9.9-4.45 9.9-9.91C21.95 6.45 17.5 2 12.04 2zm0 18.13a8.2 8.2 0 0 1-4.19-1.15l-.3-.18-3.12.82.83-3.04-.2-.31a8.2 8.2 0 0 1-1.26-4.38c0-4.54 3.7-8.24 8.24-8.24 4.54 0 8.24 3.7 8.24 8.24 0 4.55-3.7 8.24-8.24 8.24zm4.52-6.16c-.25-.13-1.47-.72-1.69-.81-.23-.08-.39-.12-.56.13-.16.24-.64.8-.78.97-.14.16-.29.18-.54.06-.25-.13-1.05-.38-1.99-1.23-.74-.66-1.23-1.47-1.38-1.72-.14-.25-.01-.38.11-.51.11-.11.25-.29.37-.43.12-.15.16-.25.25-.41.08-.17.04-.31-.02-.43-.06-.13-.56-1.35-.77-1.84-.2-.48-.41-.42-.56-.43h-.48c-.17 0-.43.06-.66.31-.22.25-.86.85-.86 2.07 0 1.22.89 2.4 1.01 2.56.13.17 1.75 2.67 4.23 3.74.59.26 1.05.41 1.41.52.59.19 1.13.16 1.56.1.48-.07 1.47-.6 1.67-1.18.21-.58.21-1.07.15-1.18-.06-.1-.23-.16-.48-.29z"/></svg>
-                  Agendar
-                </a>
-              </div>
-            </article>
-
-            <article class="servico" data-name="barboterapia toalha quente pele" data-category="terapia">
-              <div class="corpo">
-                <h3>Barboterapia</h3>
-                <p>Tratamento com toalha quente e produtos próprios para cuidar da pele e da barba.</p>
-                <div class="preco">Consultar valor</div>
-                <a class="btn-agendar" href="#agendamento" data-agendar-servico="Barboterapia">
-                  <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2 22l5.25-1.38a9.9 9.9 0 0 0 4.79 1.22c5.46 0 9.9-4.45 9.9-9.91C21.95 6.45 17.5 2 12.04 2zm0 18.13a8.2 8.2 0 0 1-4.19-1.15l-.3-.18-3.12.82.83-3.04-.2-.31a8.2 8.2 0 0 1-1.26-4.38c0-4.54 3.7-8.24 8.24-8.24 4.54 0 8.24 3.7 8.24 8.24 0 4.55-3.7 8.24-8.24 8.24zm4.52-6.16c-.25-.13-1.47-.72-1.69-.81-.23-.08-.39-.12-.56.13-.16.24-.64.8-.78.97-.14.16-.29.18-.54.06-.25-.13-1.05-.38-1.99-1.23-.74-.66-1.23-1.47-1.38-1.72-.14-.25-.01-.38.11-.51.11-.11.25-.29.37-.43.12-.15.16-.25.25-.41.08-.17.04-.31-.02-.43-.06-.13-.56-1.35-.77-1.84-.2-.48-.41-.42-.56-.43h-.48c-.17 0-.43.06-.66.31-.22.25-.86.85-.86 2.07 0 1.22.89 2.4 1.01 2.56.13.17 1.75 2.67 4.23 3.74.59.26 1.05.41 1.41.52.59.19 1.13.16 1.56.1.48-.07 1.47-.6 1.67-1.18.21-.58.21-1.07.15-1.18-.06-.1-.23-.16-.48-.29z"/></svg>
-                  Agendar
-                </a>
-              </div>
-            </article>
-          </div>
-          <p class="no-results" id="no-results">Nenhum serviço encontrado para essa busca.</p>
-        </div>
-      </section>
-
 
       <div class="clube" id="clube">
         <div class="wrap clube-grid">
@@ -1044,28 +871,6 @@
                 Perguntar no WhatsApp
               </a>
             </div>
-          </div>
-        </div>
-      </section>
-
-      <section id="galeria">
-        <div class="wrap">
-          <div class="sec-head">
-            <h2>Galeria</h2>
-          </div>
-          <div class="galeria">
-            <figure>
-              <img src="assets/02-foto.jpg" width="900" height="1200" alt="Cliente com o corte pronto, sentado na cadeira da Barbearia RA" loading="lazy" style="object-position: 50% 0%" />
-            </figure>
-            <figure>
-              <img src="assets/01-foto.jpg" width="900" height="1200" alt="Barbeiro aplicando toalha quente em cliente durante o serviço de barba" loading="lazy" style="object-position: 50% 35%" />
-            </figure>
-            <figure>
-              <img src="assets/06-corte-kids.jpg" width="960" height="1200" alt="Família reunida na Barbearia RA depois do corte kids" loading="lazy" />
-            </figure>
-            <figure>
-              <img src="assets/03-clube-ra-recorte.jpg" width="670" height="596" alt="Membro do Clube R.A com o barbeiro na Barbearia RA" loading="lazy" style="object-position: 50% 20%" />
-            </figure>
           </div>
         </div>
       </section>
@@ -1161,42 +966,6 @@
           });
         });
         setTheme("light");
-
-        var input = document.getElementById("service-search");
-        var cards = document.querySelectorAll("#services-grid .servico");
-        var empty = document.getElementById("no-results");
-        var chips = document.querySelectorAll(".cat-chip");
-        var activeFilter = "todos";
-        function normalize(text) {
-          return text.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "");
-        }
-        function applyFilters(scroll) {
-          var query = normalize(input.value.trim());
-          var visible = 0;
-          cards.forEach(function (card) {
-            var matchSearch = !query || normalize(card.getAttribute("data-name") + " " + card.querySelector("h3").textContent).indexOf(query) !== -1;
-            var matchCat = activeFilter === "todos" || card.getAttribute("data-category") === activeFilter;
-            var match = matchSearch && matchCat;
-            card.style.display = match ? "" : "none";
-            if (match) visible++;
-          });
-          empty.classList.toggle("show", visible === 0);
-          if (scroll) {
-            document.getElementById("servicos").scrollIntoView({ block: "start" });
-          }
-        }
-        input.addEventListener("input", function () {
-          applyFilters(!!normalize(input.value.trim()));
-        });
-        chips.forEach(function (chip) {
-          chip.addEventListener("click", function () {
-            activeFilter = chip.getAttribute("data-filter");
-            chips.forEach(function (c) {
-              c.setAttribute("aria-pressed", c === chip ? "true" : "false");
-            });
-            applyFilters(false);
-          });
-        });
       })();
     </script>
 
